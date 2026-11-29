@@ -176,6 +176,8 @@
     unstable.antigravity-cli
     unstable.codex
     unstable.rtk # CLI proxy that trims LLM token usage
+    serena # MCP server: symbol-level code tools for Claude Code (flake input, see flake.nix)
+    nixd # Nix language server for Serena; without it Serena runs `nix profile install` itself
   ];
 
   # keyring keeps passwords, e.g. for nm-applet

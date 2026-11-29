@@ -10,6 +10,9 @@
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     flake-utils.url = "github:numtide/flake-utils";
     claude-code.url = "github:sadjow/claude-code-nix?ref=v2.1.319";
+    # Serena MCP server (symbol-level code tools for Claude Code). Not in nixpkgs; its flake builds it with uv2nix.
+    # No `follows`: keep the nixpkgs/uv2nix versions its own lock was tested with.
+    serena.url = "github:oraios/serena?ref=v2.1.0";
     agenix = {
       url = "github:ryantm/agenix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -40,6 +43,10 @@
       overlay-claude-code = inputs.claude-code.overlays.default;
       overlay-agenix = final: prev: {
         agenix-cli = agenix.packages.${final.stdenv.hostPlatform.system}.default;
+      };
+      # `serena` and `serena-hooks` binaries from the serena flake input.
+      overlay-serena = final: prev: {
+        serena = inputs.serena.packages.${final.stdenv.hostPlatform.system}.default;
       };
       # Expose nixpkgs-unstable as `pkgs.unstable.<name>`.
       overlay-unstable = final: prev: {
@@ -78,6 +85,7 @@
               nixpkgs.overlays = [
                 overlay-claude-code
                 overlay-agenix
+                overlay-serena
                 overlay-unstable
               ];
             }
