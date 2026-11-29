@@ -48,6 +48,10 @@
       overlay-serena = final: prev: {
         serena = inputs.serena.packages.${final.stdenv.hostPlatform.system}.default;
       };
+      # `plannotator` from ./pkgs (not in nixpkgs).
+      overlay-plannotator = final: prev: {
+        plannotator = final.callPackage ./pkgs/plannotator.nix { };
+      };
       # Expose nixpkgs-unstable as `pkgs.unstable.<name>`.
       overlay-unstable = final: prev: {
         unstable = import inputs.nixpkgs-unstable {
@@ -86,6 +90,7 @@
                 overlay-claude-code
                 overlay-agenix
                 overlay-serena
+                overlay-plannotator
                 overlay-unstable
               ];
             }

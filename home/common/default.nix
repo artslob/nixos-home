@@ -8,6 +8,7 @@
     ./alacritty.nix
     ./git.nix
     ./i3.nix
+    ./plannotator.nix
     ./polybar.nix
     ./tmux.nix
   ];
