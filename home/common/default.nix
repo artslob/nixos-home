@@ -10,6 +10,7 @@
     ./i3.nix
     ./plannotator.nix
     ./polybar.nix
+    ./serena-ls-reaper.nix
     ./tmux.nix
   ];
 
